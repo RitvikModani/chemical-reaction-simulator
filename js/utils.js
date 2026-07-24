@@ -62,6 +62,8 @@ export function toast(msg, type = 'ok', ms = 3200) {
     <span>${esc(msg)}</span>
   </div>`;
   toastRegion.appendChild(el);
+  // Keep at most 3 stacked toasts so they never bury the UI.
+  while (toastRegion.children.length > 3) toastRegion.firstElementChild.remove();
   setTimeout(() => {
     el.style.transition = 'opacity .3s, transform .3s';
     el.style.opacity = '0';

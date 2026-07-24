@@ -11,7 +11,7 @@ solubility rules.
 
 | Lab | What it explores |
 | --- | --- |
-| **⚗️ Reaction Builder** | Auto-balances any valid equation (matrix null-space method), classifies the reaction type, shows molar mass, and animates the molecules in a reaction chamber. |
+| **⚗️ Reaction Builder** | **Predict mode** works out the products from just the reactants using a chemistry knowledge base (combustion, neutralisation, acid + carbonate/metal/oxide, single & double displacement, precipitation, synthesis, decomposition) — or **Balance mode** balances an equation you type. Either way it uses the matrix null-space method, classifies the reaction type, shows molar mass, and animates the molecules. |
 | **🧪 Acids & Bases** | Titrate strong/weak acids with strong/weak bases. Live pH (solved numerically), universal-indicator colour, and a real titration curve with the equivalence point. |
 | **💧 Precipitation** | Mix two ionic solutions; solubility rules decide whether a precipitate forms, with the net ionic equation and a settling animation. |
 | **🔥 Kinetics & Energy** | Temperature, concentration and a catalyst drive an Arrhenius reaction rate, a live particle-collision count, and an energy-profile diagram (Ea + ΔH). |
@@ -48,6 +48,11 @@ Any static server works. There is nothing to install or build.
 - **pH** (`js/modules/acidbase.js`) is found by bisection on a charge-balance proton condition,
   so weak acids/bases and buffer regions behave correctly.
 - **Solubility** (`js/data/solubility.js`) encodes the qualitative solubility rules.
+- **Product prediction** (`js/engine/predictor.js` + `js/data/chem.js`) classifies the reactants
+  (using an ion table, an auto-generated salt index, an acid registry, and the metal activity
+  series), applies reaction rules to generate products, checks a curated known-reactions dataset,
+  and verifies the result balances before showing it. Unpredictable or invalid input fails
+  gracefully with a helpful message.
 
 Both engines ship with inline self-tests that run in the browser console on load
 (look for `✓ Reactor engine self-tests passed`).

@@ -97,13 +97,14 @@ document.addEventListener('click', (e) => {
 /* ---------- Dev self-tests (console only) ---------- */
 (async () => {
   try {
-    const [{ __selfTest: ft }, { __selfTest: bt }] = await Promise.all([
+    const [{ __selfTest: ft }, { __selfTest: bt }, { __selfTest: pt }] = await Promise.all([
       import('./engine/formula.js'),
       import('./engine/balancer.js'),
+      import('./engine/predictor.js'),
     ]);
-    const ff = ft(), bf = bt();
-    if (ff.length || bf.length) {
-      console.warn('⚠️ Engine self-tests found issues:', { formula: ff, balancer: bf });
+    const ff = ft(), bf = bt(), pf = pt();
+    if (ff.length || bf.length || pf.length) {
+      console.warn('⚠️ Engine self-tests found issues:', { formula: ff, balancer: bf, predictor: pf });
     } else {
       console.info('%c✓ Reactor engine self-tests passed', 'color:#34d399;font-weight:700');
     }
